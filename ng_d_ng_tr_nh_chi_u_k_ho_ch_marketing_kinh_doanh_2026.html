@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kế hoạch Marketing & Kinh doanh 7 tháng cuối năm 2026 - KCN Aurora IP</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            lime: '#ccff33',
+                            limehover: '#b5e62d',
+                            dark: '#0b0f19',
+                            card: '#111827',
+                            border: '#1f2937',
+                            textMuted: '#94a3b8'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0b0f19;
+            color: #f8fafc;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease;
+        }
+        
+        /* Slide transitions */
+        .slide-view {
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+        }
+        
+        .slide-container {
+            aspect-ratio: 16/9;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Modern scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ccff33;
+        }
+
+        /* Print styling for PDF exporting */
+        @media print {
+            body {
+                background-color: white !important;
+                color: black !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .slide-page {
+                page-break-after: always;
+                height: auto !important;
+                aspect-ratio: auto !important;
+                background: white !important;
+                color: black !important;
+                border: none !important;
+                box-shadow: none !important;
+                margin-bottom: 2cm;
+            }
+            .slide-title {
+                color: #1e293b !important;
+            }
+            .highlight-text {
+                color: #059669 !important;
+            }
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Top Control Bar (Sticky & Premium Interface) -->
+    <header class="no-print sticky top-0 z-50 bg-brand-dark/95 backdrop-blur-md border-b border-brand-border py-3 px-6 flex flex-wrap items-center justify-between gap-4">
+        <!-- Logo and Project Meta -->
+        <div class="flex items-center space-x-3">
+            <div class="bg-brand-lime text-black font-extrabold px-3 py-1 rounded text-sm tracking-wider flex items-center gap-2">
+                <i class="fa-solid fa-leaf text-xs"></i>AURORA IP
+            </div>
+            <div>
+                <h1 class="text-sm font-bold text-white tracking-wide">Kế hoạch Marketing & Kinh doanh 2026</h1>
+                <p class="text-[10px] text-brand-textMuted uppercase tracking-wider">Trình chiếu Chiến lược & Phân bổ ngân sách</p>
+            </div>
+        </div>
+
+        <!-- Mode & Presenter Tools -->
+        <div class="flex items-center space-x-4">
+            <!-- Mode Switcher -->
+            <div class="bg-slate-900 border border-brand-border p-1 rounded-lg flex space-x-1 text-xs">
+                <button id="btn-presentation-mode" class="px-3 py-1.5 rounded-md font-semibold text-black bg-brand-lime transition-all duration-200" onclick="switchMode('presentation')">
+                    <i class="fa-solid fa-play mr-1.5"></i>Trình Chiếu
+                </button>
+                <button id="btn-scroll-mode" class="px-3 py-1.5 rounded-md font-semibold text-brand-textMuted hover:text-white transition-all duration-200" onclick="switchMode('scroll')">
+                    <i class="fa-solid fa-arrows-up-down mr-1.5"></i>Cuộn Dọc
+                </button>
+            </div>
+
+            <!-- Timer Widget -->
+            <div class="hidden sm:flex items-center space-x-2 bg-slate-900 border border-brand-border px-3 py-1.5 rounded-lg text-xs">
+                <i class="fa-regular fa-clock text-brand-lime animate-pulse"></i>
+                <span id="timer-display" class="font-mono text-gray-300">00:00</span>
+                <button onclick="resetTimer()" title="Reset Timer" class="text-brand-textMuted hover:text-brand-lime transition ml-1">
+                    <i class="fa-solid fa-rotate-right text-[10px]"></i>
+                </button>
+            </div>
+
+            <!-- Fullscreen & Sidebar Toggle -->
+            <div class="flex items-center space-x-2">
+                <button onclick="toggleSidebar()" class="bg-slate-900 border border-brand-border p-2 rounded-lg hover:border-brand-lime text-gray-300 hover:text-white transition-all duration-200" title="Danh sách slide">
+                    <i class="fa-solid fa-list-ul"></i>
+                </button>
+                <button onclick="toggleFullscreen()" class="bg-slate-900 border border-brand-border p-2 rounded-lg hover:border-brand-lime text-gray-300 hover:text-white transition-all duration-200" title="Toàn màn hình">
+                    <i class="fa-solid fa-expand"></i>
+                </button>
+                <button onclick="window.print()" class="bg-slate-900 border border-brand-border p-2 rounded-lg hover:border-brand-lime text-gray-300 hover:text-white transition-all duration-200" title="Xuất PDF / In ấn">
+                    <i class="fa-solid fa-file-pdf"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar Navigation Drawer -->
+    <aside id="sidebar-navigator" class="no-print fixed left-0 top-[65px] bottom-0 w-80 bg-brand-dark border-r border-brand-border z-40 transform -translate-x-full transition-transform duration-300 overflow-y-auto p-4 flex flex-col justify-between">
+        <div>
+            <div class="flex justify-between items-center pb-4 mb-4 border-b border-brand-border">
+                <h3 class="font-bold text-sm tracking-wider text-brand-lime uppercase"><i class="fa-solid fa-compass mr-2"></i>Mục lục trình chiếu</h3>
+                <button onclick="toggleSidebar()" class="text-brand-textMuted hover:text-white"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <!-- Slide list container -->
+            <nav id="slide-menu-list" class="space-y-1.5">
+                <!-- Javascript will inject list items dynamically -->
+            </nav>
+        </div>
+        <div class="pt-4 border-t border-brand-border text-[11px] text-brand-textMuted">
+            <p>Dùng <kbd class="bg-gray-800 px-1 rounded text-white">🡄</kbd> <kbd class="bg-gray-800 px-1 rounded text-white">🡆</kbd> hoặc phím <kbd class="bg-gray-800 px-1 rounded text-white">Space</kbd> để chuyển trang.</p>
+        </div>
+    </aside>
+
+    <!-- Main Content Presentation Stage -->
+    <main class="flex-grow flex items-center justify-center p-4 md:p-8 relative">
+        
+        <!-- Presentation Frame Container -->
+        <div id="presentation-viewport" class="w-full slide-container relative overflow-hidden bg-gradient-to-br from-slate-950 to-brand-dark border border-brand-border rounded-2xl shadow-2xl p-6 md:p-10 flex flex-col justify-between">
+            
+            <!-- Slide Deck Display Area -->
+            <div class="relative w-full h-full flex items-center justify-center overflow-hidden">
+                
+                <!-- Slide 1: Cover Page -->
+                <div class="slide-view absolute inset-0 flex flex-col justify-between" id="slide1">
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs uppercase tracking-[0.2em] text-brand-lime border-l-2 border-brand-lime pl-3">CHIẾN LƯỢC PHÁT TRIỂN 2026</span>
+                        <span class="text-xs text-brand-textMuted font-mono">AURORA IP / SL-01</span>
+                    </div>
+                    <div class="my-auto py-6">
+                        <p class="text-xs md:text-sm font-semibold tracking-[0.4em] text-brand-lime uppercase mb-4">KCN DỆT NHUỘM SINH THÁI THÔNG MINH</p>
+                        <h2 class="text-3xl md:text-5xl lg:text-6xl font-extrabold text-white uppercase leading-tight tracking-tight">
+                            KẾ HOẠCH MARKETING & KINH DOANH <br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-lime to-emerald-400">7 THÁNG CUỐI NĂM 2026</span>
+                        </h2>
+                        <div class="h-1 w-24 bg-brand-lime mt-8 mb-6 rounded-full"></div>
+                        <p class="text-sm md:text-lg text-brand-textMuted max-w-2xl leading-relaxed">
+                            Bản tổng hợp chi tiết, đồng bộ hóa ngân sách hoạt động giữa kế hoạch tổng quan và các hạng mục triển khai thực chiến. Thúc đẩy thu hút dòng vốn FDI toàn cầu.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between border-t border-brand-border/40 pt-4 text-xs text-brand-textMuted">
+                        <div>Đơn vị: <span class="text-white font-semibold">Khối Kinh doanh & Marketing (DSD, SAL RDIP)</span></div>
+                        <div>Tập đoàn phát triển: <span class="text-white font-semibold">Cát Tường Group</span></div>
+                    </div>
+                </div>
+
+                <!-- Slide 2: Strategy Pillars & Budget Overview -->
+                <div class="slide-view absolute inset-0 hidden flex flex-col justify-between" id="slide2">
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs uppercase tracking-[0.2em] text-brand-lime border-l-2 border-brand-lime pl-3">HẠNG MỤC TỔNG THỂ</span>
+                        <span class="text-xs text-brand-textMuted font-mono">AURORA IP / SL-02</span>
+                    </div>
+                    <div class="my-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-5 space-y-4">
+                            <h2 class="text-2xl md:text-3xl font-extrabold text-white uppercase tracking-tight">Phân bổ ngân sách chiến lược</h2>
+                            <p class="text-xs md:text-sm text-brand-textMuted leading-relaxed">
+                                Tổng ngân sách giai đoạn đạt <span class="text-brand-lime font-bold">9.375.000.000 VNĐ</span> (Bằng tiền mặt). 
+                                Cơ cấu được tái tối ưu hóa theo tỷ trọng nhằm tối đa hóa hoạt động ngoại giao xúc tiến trực tiếp, tài trợ thương mại đối ngoại và chuyển đổi dịch vụ thực địa để nhanh chóng chốt giao dịch lớn.
+                            </p>
+                            <div class="bg-slate-900/60 p-4 border border-brand-border rounded-xl">
+                                <span class="text-xs text-brand-textMuted block mb-1 uppercase">Định hướng cốt lõi</span>
+                                <span class="text-white font-semibold text-sm">Gia tăng độ nhạy và trải nghiệm thực địa đối với các tập đoàn FDI lớn.</span>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7 space-y-3">
+                            <!-- Budget Allocation Chart Visual representation using CSS progress bars -->
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs font-semibold">
+                                    <span class="text-white"><i class="fa-solid fa-circle-nodes text-brand-lime mr-1.5"></i>Tăng Kết Nối</span>
+                                    <span class="text-brand-lime">47.2% (4,425,000,000 VNĐ)</span>
+                                </div>
+                                <div class="w-full bg-slate-900 rounded-full h-3.5 border border-brand-border overflow-hidden">
+                                    <div class="bg-brand-lime h-full rounded-full transition-all duration-1000" style="width: 47.2%"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs font-semibold">
+                                    <span class="text-white"><i class="fa-solid fa-gauge-high text-sky-400 mr-1.5"></i>Tăng Động Lực</span>
+                                    <span class="text-sky-400">12.8% (1,200,000,000 VNĐ)</span>
+                                </div>
+                                <div class="w-full bg-slate-900 rounded-full h-3.5 border border-brand-border overflow-hidden">
+                                    <div class="bg-sky-400 h-full rounded-full transition-all duration-1000" style="width: 12.8%"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs font-semibold">
+                                    <span class="text-white"><i class="fa-solid fa-bullhorn text-purple-400 mr-1.5"></i>Tăng Nhận Diện</span>
+                                    <span class="text-purple-400">20.0% (1,875,000,000 VNĐ)</span>
+                                </div>
+                                <div class="w-full bg-slate-900 rounded-full h-3.5 border border-brand-border overflow-hidden">
+                                    <div class="bg-purple-400 h-full rounded-full transition-all duration-1000" style="width: 20%"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs font-semibold">
+                                    <span class="text-white"><i class="fa-solid fa-shuffle text-amber-400 mr-1.5"></i>Hạng Mục Khác & Dự Phòng</span>
+                                    <span class="text-amber-400">20.0% (1,875,000,000 VNĐ)</span>
+                                </div>
+                                <div class="w-full bg-slate-900 rounded-full h-3.5 border border-brand-border overflow-hidden">
+                                    <div class="bg-amber-400 h-full rounded-full transition-all duration-1000" style="width: 20%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border-t border-brand-border/40 pt-4 flex justify-between items-center text-[10px] text-brand-textMuted uppercase">
+                        <span>Đã điều chỉnh tối ưu hóa giữa Tăng Động Lực và Tăng Kết Nối</span>
+                        <span>Khớp tổng ngân sách 100%</span>
+                    </div>
+                </div>
+
+                <!-- Slide 3: Detailed Budget Structure Table -->
+                <div class="slide-view absolute inset-0 hidden flex flex-col justify-between" id="slide3">
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs uppercase tracking-[0.2em] text-brand-lime border-l-2 border-brand-lime pl-3">MA TRẬN CHI PHÍ</span>
+                        <span class="text-xs text-brand-textMuted font-mono">AURORA IP / SL-03</span>
+                    </div>
+                    <div class="my-auto space-y-4">
+                        <h2 class="text-xl md:text-2xl font-extrabold text-white uppercase tracking-tight">Cơ cấu ngân sách chi tiết</h2>
+                        <div class="overflow-x-auto border border-brand-border rounded-xl">
+                            <table class="w-full text-left text-xs md:text-sm border-collapse">
+                                <thead class="bg-slate-900 text-brand-textMuted uppercase text-[10px] tracking-wider border-b border-brand-border">
+                                    <tr>
+                                        <th class="p-3">STT</th>
+                                        <th class="p-3">Hạng mục chiến lược</th>
+                                        <th class="p-3 text-center">Tỷ trọng mới</th>
+                                        <th class="p-3 text-right">Ngân sách (VNĐ)</th>
+                                        <th class="p-3">Định hướng sử dụng chủ đạo</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-brand-border/60">
+                                    <tr class="hover:bg-slate-900/40 transition">
+                                        <td class="p-3 text-brand-textMuted font-mono">1</td>
+                                        <td class="p-3 font-semibold text-white">Tăng Kết Nối</td>
+                                        <td class="p-3 text-center font-bold text-brand-lime">47.2%</td>
+                                        <td class="p-3 text-right font-bold text-brand-lime font-mono">4,425,000,000</td>
+                                        <td class="p-3 text-brand-textMuted text-[11px]">Aurora Club (Chạy bộ, Rạp phim, Gala, Làm sạch biển), Xúc tiến FDI, CSO & Chương trình Tài trợ đối ngoại (844M).</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-900/40 transition">
+                                        <td class="p-3 text-brand-textMuted font-mono">2</td>
+                                        <td class="p-3 font-semibold text-white">Tăng Động Lực</td>
+                                        <td class="p-3 text-center font-bold text-sky-400">12.8%</td>
+                                        <td class="p-3 text-right font-bold text-sky-400 font-mono">1,200,000,000</td>
+                                        <td class="p-3 text-brand-textMuted text-[11px]">Chuẩn hóa dịch vụ đón tiếp Site Tour & Đặc quyền VIP Tour chuẩn cao cấp. (Giảm -1.14 Tỷ VNĐ)</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-900/40 transition">
+                                        <td class="p-3 text-brand-textMuted font-mono">3</td>
+                                        <td class="p-3 font-semibold text-white">Tăng Nhận Diện</td>
+                                        <td class="p-3 text-center font-bold text-purple-400">20.0%</td>
+                                        <td class="p-3 text-right font-bold text-purple-400 font-mono">1,875,000,000</td>
+                                        <td class="p-3 text-brand-textMuted text-[11px]">Truyền thông đa kênh quốc tế (Zhihu, Baidu, WeChat via Agency) và quốc nội (Facebook, LinkedIn).</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-900/40 transition">
+                                        <td class="p-3 text-brand-textMuted font-mono">4</td>
+                                        <td class="p-3 font-semibold text-white">Hạng Mạc Khác</td>
+                                        <td class="p-3 text-center font-bold text-amber-400">20.0%</td>
+                                        <td class="p-3 text-right font-bold text-amber-400 font-mono">1,875,000,000</td>
+                                        <td class="p-3 text-brand-textMuted text-[11px]">Cơ chế quỹ hoa hồng môi giới thúc đẩy doanh số và chi phí công tác chi tiết của Sales/MKT.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="border-t border-brand-border/40 pt-4 text-center text-[10px] text-brand-textMuted">
+                        * Tổng ngân sách chính xác: <strong class="text-white">9.375.000.000 VNĐ</strong>
+                    </div>
+                </div>
+
+                <!-- Slide 4: Hạng mục 1: TĂNG KẾT NỐI - Tổng quan -->
+                <div class="slide-view absolute inset-0 hidden flex flex-col justify-between" id="slide4">
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs uppercase tracking-[0.2em] text-brand-lime border-l-2 border-brand-lime pl-3">HẠNG MỤC 1</span>
+                        <span class="text-xs text-brand-textMuted font-mono">AURORA IP / SL-04</span>
+                    </div>
+                    <div class="my-auto space-y-4">
+                        <div>
+                            <span class="text-brand-lime text-xs font-semibold uppercase tracking-wider block mb-1">MỤC TIÊU CHIẾN LƯỢC</span>
+                            <h2 class="text-2xl md:text-3xl font-extrabold text-white uppercase tracking-tight">TĂNG KẾT NỐI (Tổng: 4.425.000.000 VNĐ)</h2>
+                            <p class="text-xs md:text-sm text-brand-textMuted">Thắt chặt liên kết đối tác hiện hữu, xúc tiến FDI trực diện, nâng tầm hiện diện trực tuyến và đồng hành thương mại cùng các nhà đầu tư thứ cấp.</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <!-- Block 1 -->
+                            <div class="bg-slate-900/60 p-4 border border-brand-border rounded-xl flex flex-col justify-between hover:border-brand-lime/40 transition">
+                                <div>
+                                    <div class="w-8 h-8 rounded-lg bg-brand-lime/10 flex items-center justify-center text-brand-lime mb-3">
+                                        <i class="fa-solid fa-users-viewfinder text-sm"></i>
+                                    </div>
+                                    <h4 class="font-bold text-sm text-white mb-1">Aurora Club</h4>
+                                    <p class="text-[11px] text-brand-textMuted leading-relaxed">Chuỗi 4 hoạt động trọng tâm: Giải chạy xanh, Rạp phim ngoài trời, Gala tri ân, Ngày làm sạch biển.</p>
+                                </div>
+                                <span class="text-brand-lime font-bold text-sm mt-3 font-mono">2,300,000,000đ</span>
+                            </div>
+                            <!-- Block 2 -->
+                            <div class="bg-slate-900/60 p-4 border border-brand-border rounded-xl flex flex-col justify-between hover:border-brand-lime/40 transition">
+                                <div>
+                                    <div class="w-8 h-8 rounded-lg bg-sky-400/10 flex items-center justify-center text-sky-400 mb-3">
+                                        <i class="fa-solid fa-plane text-sm"></i>
+                                    </div>
+                                    <h4 class="font-bold text-sm text-white mb-1">Xúc Tiến Trực Tiếp</h4>
+                                    <p class="text-[11px] text-brand-textMuted leading-relaxed">Đoàn công tác FDI Trung Quốc & VIP Tour chăm sóc đặc biệt đối tác Huajin tại Yên Tử.</p>
+                                </div>
+                                <span class="text-sky-400 font-bold text-sm mt-3 font-mono">1,000,000,000đ</span>
+                            </div>
+                            <!-- Block 3 -->
+                            <div class="bg-slate-900/60 p-4 border border-brand-border rounded-xl flex flex-col justify-between hover:border-brand-lime/40 transition">
+                                <div>
+                                    <div class="w-8 h-8 rounded-lg bg-purple-400/10 flex items-center justify-center text-purple-400 mb-3">
+                                        <i class="fa-solid fa-laptop-code text-sm"></i>
+                                    </div>
+                                    <h4 class="font-bold text-sm text-white mb-1">Nền tảng số CSO</h4>
+                                    <p class="text-[11px] text-brand-textMuted leading-relaxed">Phát triển và duy trì WeChat Mini App (VR Tour 360°) & Zalo OA 24/7.</p>
+                                </div>
+                                <span class="text-purple-400 font-bold text-sm mt-3 font-mono">281,000,000đ</span>
+                            </div>
+                            <!-- Block 4 -->
+                            <div class="bg-slate-900/60 p-4 border border-brand-border rounded-xl flex flex-col justify-between hover:border-brand-lime/40 transition">
+                                <div>
+                                    <div class="w-8 h-8 rounded-lg bg-amber-400/10 flex items-center justify-center text-amber-400 mb-3">
+                                        <i class="fa-solid fa-handshake-angle text-sm"></i>
+                                    </div>
+                                    <h4 class="font-bold text-sm text-white mb-1">Tài Trợ Đối Ngoại</h4>
+                                    <p class="text-[11px] text-brand-textMuted leading-relaxed">Đồng tài trợ gian hàng hội chợ thương mại cho NĐT thứ cấp để phủ Logo & Brochure.</p>
+                                </div>
+                                <span class="text-amber-400 font-bold text-sm mt-3 font-mono">844,000,000đ</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border-t border-brand-border/40 pt-4 flex justify-between text-[10px] text-brand-textMuted">
+                        <span>Đã tái cơ cấu: Chuyển 300 triệu VNĐ sang Ngày làm sạch biển trong Aurora Club</span>
+                        <span>Ngân sách Kết Nối tối ưu đạt 4.425.000.000đ</span>
+                    </div>
+                </div>
+
+                <!-- Slide 5: Aurora Club - Giải chạy bộ -->
+                <div class="slide-view absolute inset-0 hidden flex flex-col justify-between" id="slide5">
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs uppercase tracking-[0.2em] text-brand-lime border-l-2 border-brand-lime pl-3">AURORA CLUB - SỰ KIỆN 1</span>
+                        <span class="text-xs text-brand-textMuted font-mono">AURORA IP / SL-05</span>
+                    </div>
+                    <div class="my-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-5 space-y-4">
+                            <span class="bg-brand-lime/10 text-brand-lime text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wide">Giải chạy nội khu</span>
+                            <h2 class="text-2xl font-extrabold text-white uppercase leading-tight">AURORA GREEN RUN 2026</h2>
+                            <p class="text-xs text-brand-textMuted leading-relaxed">
+                                Tổ chức sự kiện thể thao phong trào kết nối lãnh đạo, CBNV các nhà máy thứ cấp, đại diện cơ quan chính quyền địa phương và đối tác môi giới. Truyền tải thông điệp "Chạy vì môi trường xanh".
+                            </p>
+                            <!-- Timeline elements -->
+                            <div class="space-y-2.5 text-xs">
+                                <div class="flex items-start gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-brand-lime mt-1.5"></span>
+                                    <div>
+                                        <strong class="text-white block">31/05 - 27/06/2026:</strong>
+                                        <span class="text-brand-textMuted text-[11px]">Chuẩn bị, cấp phép, quảng cáo trực tuyến nội khu.</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-brand-lime mt-1.5"></span>
+                                    <div>
+                                        <strong class="text-white block">27/06/2026 (Thứ Bảy):</strong>
+                                        <span class="text-brand-textMuted text-[11px]">Phát bộ Race Kit cho 1,500 VĐV tại sảnh điều hành.</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-brand-lime mt-1.5"></span>
+                                    <div>
+                                        <strong class="text-white block">28/06/2026 (Chủ Nhật - Race Day):</strong>
+                                        <span class="text-brand-textMuted text-[11px]">Xuất phát cự ly 6km (04:30), trao giải & bế mạc (08:30).</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7 bg-slate-900/60 border border-brand-border rounded-xl p-4 flex flex-col justify-between">
+                            <span class="text-xs text-white font-bold block mb-3 border-b border-brand-border pb-2"><i class="fa-solid fa-coins mr-1 text-brand-lime"></i>Dự toán chi phí Giải chạy (Tối ưu: 1.000.000.000 VNĐ)</span>
+                            <div class="grid grid-cols-2 gap-x-6 gap-y-2 text-xs">
+                                <div class="flex justify-between border-b border-brand-border/40 py-1.5">
+                                    <span class="text-brand-textMuted">Bộ Race Kit & Huy chương (1,500 bộ)</span>
+                                    <span class="font-semibold text-white font-mono">350,000,000</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 py-1.5">
+                                    <span class="text-brand-textMuted">Kỹ thuật Chiptiming & Trọng tài</span>
+                                    <span class="font-semibold text-white font-mono">130,000,000</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 py-1.5">
+                                    <span class="text-brand-textMuted">Sân khấu, Cổng chào, Thiết bị</span>
+                                    <span class="font-semibold text-white font-mono">200,000,000</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 py-1.5">
+                                    <span class="text-brand-textMuted">Cơ cấu giải thưởng tiền mặt</span>
+                                    <span class="font-semibold text-white font-mono">100,000,000</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 py-1.5">
+                                    <span class="text-brand-textMuted">Hậu cần, Y tế & Bảo an tiếp nước</span>
+                                    <span class="font-semibold text-white font-mono">80,000,000</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 py-1.5">
+                                    <span class="text-brand-textMuted">Truyền thông & Ads báo chí</span>
+                                    <span class="font-semibold text-white font-mono">90,000,000</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 py-1.5">
+                                    <span class="text-brand-textMuted">In ấn quảng cáo tuyến đường</span>
+                                    <span class="font-semibold text-white font-mono">50,000,000</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 py-1.5">
+                                    <span class="text-brand-textMuted">Quỹ dự phòng sự kiện</span>
+                                    <span class="font-semibold text-brand-lime font-mono">0 (Gộp dự phòng chung)</span>
+                                </div>
+                            </div>
+                            <p class="text-[10px] text-brand-textMuted italic mt-3">* Đã tối ưu hóa -200 triệu VNĐ so với dự thảo gốc để cân đối quỹ tổng cho Aurora Club.</p>
+                        </div>
+                    </div>
+                    <div class="border-t border-brand-border/40 pt-4 text-xs text-brand-textMuted">
+                        Thời gian dự kiến: Tháng 10/2026 (Đảm bảo chuẩn bị hạ tầng chu đáo và mát mẻ).
+                    </div>
+                </div>
+
+                <!-- Slide 6: Aurora Club - Rạp phim ngoài trời -->
+                <div class="slide-view absolute inset-0 hidden flex flex-col justify-between" id="slide6">
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs uppercase tracking-[0.2em] text-brand-lime border-l-2 border-brand-lime pl-3">AURORA CLUB - SỰ KIỆN 2</span>
+                        <span class="text-xs text-brand-textMuted font-mono">AURORA IP / SL-06</span>
+                    </div>
+                    <div class="my-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-5 space-y-4">
+                            <span class="bg-purple-500/10 text-purple-400 text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wide">Phối hợp UBND Xã Rạng Đông</span>
+                            <h2 class="text-2xl font-extrabold text-white uppercase leading-tight">RẠP PHIM LƯU ĐỘNG NGOÀI TRỜI</h2>
+                            <p class="text-xs text-brand-textMuted leading-relaxed">
+                                Phục vụ học sinh địa phương, CNV nhà máy thứ cấp và cư dân xã Rạng Đông. Tổ chức vào các ngày cuối tuần trong Tháng 11/2026 tại bãi đất trống quy hoạch của KCN.
+                            </p>
+                            <div class="bg-slate-900/40 border border-brand-border rounded-xl p-3 space-y-2">
+                                <span class="text-xs text-white font-semibold block"><i class="fa-solid fa-circle-exclamation mr-1.5 text-brand-lime"></i>Thông số sự kiện</span>
+                                <div class="grid grid-cols-2 gap-2 text-[11px] text-brand-textMuted">
+                                    <div>Màn LED: <strong class="text-white">P3.91 Outdoor (12x6m)</strong></div>
+                                    <div>Âm thanh: <strong class="text-white">Line Array & Subwoofer</strong></div>
+                                    <div>Quy mô: <strong class="text-white">~1,200 người/đêm</strong></div>
+                                    <div>Thời lượng: <strong class="text-white">2 Đêm chiếu</strong></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7 bg-slate-900/60 border border-brand-border rounded-xl p-4 overflow-y-auto max-h-[300px]">
+                            <span class="text-xs text-white font-bold block mb-3 border-b border-brand-border pb-2"><i class="fa-solid fa-coins mr-1 text-brand-lime"></i>Chi phí Rạp phim ngoài trời (Tổng: 800.000.000 VNĐ)</span>
+                            <div class="space-y-2 text-xs">
+                                <div class="flex justify-between border-b border-brand-border/40 py-1">
+                                    <div>
+                                        <p class="font-semibold text-white">San lấp bãi trống & Vệ sinh mặt bằng</p>
+                                        <p class="text-[10px] text-brand-textMuted">Thu dọn đá sỏi, làm phẳng bề mặt khu đất trống</p>
+                                    </div>
+                                    <span class="font-semibold text-white font-mono align-middle pt-1">150,000,000</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 py-1">
+                                    <div>
+                                        <p class="font-semibold text-white">Thảm bạt cỏ nhân tạo hoặc Pallet nhựa lót sàn</p>
+                                        <p class="text-[10px] text-brand-textMuted">Chống ẩm ướt, giữ vệ sinh cho người nằm xem</p>
+                                    </div>
+                                    <span class="font-semibold text-white font-mono align-middle pt-1">110,000,000</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 py-1">
+                                    <div>
+                                        <p class="font-semibold text-white">Thuê Màn LED siêu lớn Outdoor P3.91 (12x6m)</p>
+                                        <p class="text-[10px] text-brand-textMuted">Trình chiếu chất lượng chịu mọi thời tiết</p>
+                                    </div>
+                                    <span class="font-semibold text-white font-mono align-middle pt-1">120,000,000</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 py-1">
+                                    <div>
+                                        <p class="font-semibold text-white">Âm thanh Line Array chuyên dụng & Mixer</p>
+                                        <p class="text-[10px] text-brand-textMuted">Tạo hiệu ứng âm thanh vòm đỉnh cao</p>
+                                    </div>
+                                    <span class="font-semibold text-white font-mono align-middle pt-1">90,000,000</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 py-1">
+                                    <div>
+                                        <p class="font-semibold text-white">Máy phát điện công suất lớn & Cáp bọc an toàn</p>
+                                        <p class="text-[10px] text-brand-textMuted">Bảo đảm nguồn điện chạy xuyên suốt</p>
+                                    </div>
+                                    <span class="font-semibold text-white font-mono align-middle pt-1">40,000,000</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 py-1">
+                                    <div>
+                                        <p class="font-semibold text-white">Tiện ích ngồi (Ghế lười Bean Bag + Thảm/Ghế phụ)</p>
+                                        <p class="text-[10px] text-brand-textMuted">20 ghế lười cao cấp x 150k x 2 đêm (6M) + thảm/ghế phụ (34M)</p>
+                                    </div>
+                                    <span class="font-semibold text-white font-mono align-middle pt-1">40,000,000</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 py-1">
+                                    <div>
+                                        <p class="font-semibold text-white">Bản quyền trình chiếu phim & Hậu cần bỏng nước</p>
+                                        <p class="text-[10px] text-brand-textMuted">Bản quyền phim (50M) + 1,200 suất bỏng nước miễn phí (50M)</p>
+                                    </div>
+                                    <span class="font-semibold text-white font-mono align-middle pt-1">100,000,000</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 py-1">
+                                    <div>
+                                        <p class="font-semibold text-white">Marketing, In ấn & Dự phòng vận hành</p>
+                                        <p class="text-[10px] text-brand-textMuted">Marketing ads (70M) + In ấn (50M) + Dự phòng (30M)</p>
+                                    </div>
+                                    <span class="font-semibold text-brand-lime font-mono align-middle pt-1">150,000,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border-t border-brand-border/40 pt-4 text-[10px] text-brand-textMuted uppercase flex justify-between">
+                        <span>Lồng ghép văn hóa cộng đồng để nâng cao chỉ số ESG cho KCN</span>
+                        <span>Ngân sách chuẩn khớp: 800.000.000 VNĐ</span>
+                    </div>
+                </div>
+
+                <!-- Slide 7: Aurora Club - Gala cuối năm -->
+                <div class="slide-view absolute inset-0 hidden flex flex-col justify-between" id="slide7">
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs uppercase tracking-[0.2em] text-brand-lime border-l-2 border-brand-lime pl-3">AURORA CLUB - SỰ KIỆN 3</span>
+                        <span class="text-xs text-brand-textMuted font-mono">AURORA IP / SL-07</span>
+                    </div>
+                    <div class="my-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-5 space-y-4">
+                            <span class="bg-amber-500/10 text-amber-400 text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wide">Tri ân Nhà đầu tư thứ cấp</span>
+                            <h2 class="text-2xl font-extrabold text-white uppercase leading-tight">GALA TRI ÂN CUỐI NĂM 2026</h2>
+                            <p class="text-xs text-brand-textMuted leading-relaxed">
+                                Đêm tiệc kết nối, cảm ơn và gắn kết chặt chẽ với các chủ doanh nghiệp thứ cấp hiện hữu trong khu công nghiệp, đại diện cơ quan chính quyền ban ngành cấp cao.
+                            </p>
+                            <div class="bg-slate-900/40 border border-brand-border rounded-xl p-4 text-xs space-y-2">
+                                <div class="flex justify-between">
+                                    <span class="text-brand-textMuted">Quy mô khách mời:</span>
+                                    <span class="text-white font-semibold">40 - 50 Khách VIP</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-brand-textMuted">Thời gian dự kiến:</span>
+                                    <span class="text-white font-semibold">Tháng 12/2026</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-brand-textMuted">Phong cách thiết kế:</span>
+                                    <span class="text-white font-semibold">Ấm cúng, sang trọng, đẳng cấp</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7 bg-slate-900/60 border border-brand-border rounded-xl p-4 flex flex-col justify-between">
+                            <span class="text-xs text-white font-bold block mb-3 border-b border-brand-border pb-2"><i class="fa-solid fa-coins mr-1 text-brand-lime"></i>Phân bổ chi phí Gala (Tổng: 200.000.000 VNĐ)</span>
+                            <div class="space-y-3 text-xs">
+                                <div class="flex justify-between border-b border-brand-border/40 py-1.5">
+                                    <div>
+                                        <p class="font-semibold text-white">Tiệc ẩm thực cao cấp (Catering)</p>
+                                        <p class="text-[10px] text-brand-textMuted">Set Menu Á - Âu sang trọng (50 suất x 1,700,000đ/suất)</p>
+                                    </div>
+                                    <span class="font-semibold text-white font-mono pt-1">85,000,000</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 py-1.5">
+                                    <div>
+                                        <p class="font-semibold text-white">Hạng mục đồ uống (Beverage)</p>
+                                        <p class="text-[10px] text-brand-textMuted">Rượu vang khai vị cao cấp, bia ngoại nhập, nước trái cây</p>
+                                    </div>
+                                    <span class="font-semibold text-white font-mono pt-1">25,000,000</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 py-1.5">
+                                    <div>
+                                        <p class="font-semibold text-white">Sân khấu, Âm thanh, Ánh sáng & Phòng tiệc</p>
+                                        <p class="text-[10px] text-brand-textMuted">Setup không gian tiệc ấm cúng, backdrop check-in cao cấp</p>
+                                    </div>
+                                    <span class="font-semibold text-white font-mono pt-1">45,000,000</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 py-1.5">
+                                    <div>
+                                        <p class="font-semibold text-white">Quà tặng tri ân mạ vàng độc quyền</p>
+                                        <p class="text-[10px] text-brand-textMuted">Thiết kế in mạ vàng logo Aurora IP (35 suất x ~850,000đ/suất)</p>
+                                    </div>
+                                    <span class="font-semibold text-white font-mono pt-1">30,000,000</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 py-1.5">
+                                    <div>
+                                        <p class="font-semibold text-white">MC song ngữ, Nhóm nhạc Acoustic & Dự phòng</p>
+                                        <p class="text-[10px] text-brand-textMuted">Nhân sự hỗ trợ, nhạc hòa tấu (15M) + dự phòng sự kiện (10M)</p>
+                                    </div>
+                                    <span class="font-semibold text-brand-lime font-mono pt-1">25,000,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border-t border-brand-border/40 pt-4 text-[10px] text-brand-textMuted uppercase flex justify-between">
+                        <span>Hoạt động duy trì mức độ hài lòng của nhà đầu tư hiện hữu</span>
+                        <span>Đã chốt phân bổ: 200 Triệu VNĐ</span>
+                    </div>
+                </div>
+
+                <!-- Slide 8: Aurora Club - Ngày làm sạch biển -->
+                <div class="slide-view absolute inset-0 hidden flex flex-col justify-between" id="slide8">
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs uppercase tracking-[0.2em] text-brand-lime border-l-2 border-brand-lime pl-3">AURORA CLUB - SỰ KIỆN 4</span>
+                        <span class="text-xs text-brand-textMuted font-mono">AURORA IP / SL-08</span>
+                    </div>
+                    <div class="my-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-5 space-y-4">
+                            <span class="bg-emerald-500/10 text-emerald-400 text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wide"><i class="fa-solid fa-leaf mr-1"></i>Chiến dịch ESG cộng đồng</span>
+                            <h2 class="text-2xl font-extrabold text-white uppercase leading-tight">NGÀY LÀM SẠCH BIỂN</h2>
+                            <p class="text-xs text-brand-textMuted leading-relaxed">
+                                Phối hợp cùng <strong class="text-white">UBND Xã Rạng Đông</strong> dọn dẹp rác thải ven biển, nâng cao nhận thức bảo vệ sinh thái xung quanh KCN. Xây dựng hình ảnh Aurora IP là KCN sinh thái hàng đầu.
+                            </p>
+                            <div class="bg-emerald-950/20 border border-emerald-500/20 rounded-xl p-4">
+                                <span class="text-xs text-emerald-400 font-bold block mb-1 uppercase tracking-wider">Tagline truyền thông</span>
+                                <span class="text-lg font-extrabold text-brand-lime italic font-mono">"CHAI LỌ MÀ LO CHẠY"</span>
+                                <p class="text-[11px] text-brand-textMuted mt-1">Thông điệp ý nghĩa, thu hút và lan tỏa mạnh mẽ tinh thần hành động vì môi trường.</p>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7 bg-slate-900/60 border border-brand-border rounded-xl p-4 flex flex-col justify-between">
+                            <span class="text-xs text-white font-bold block mb-3 border-b border-brand-border pb-2"><i class="fa-solid fa-calculator mr-1 text-brand-lime"></i>Bảng chi phí Ngày làm sạch biển (Tối đa: 300.000.000 VNĐ)</span>
+                            <div class="space-y-2 text-xs">
+                                <div class="flex justify-between border-b border-brand-border/40 py-1.5">
+                                    <div>
+                                        <p class="font-semibold text-white">Chạy bài PR & Quảng cáo báo chí</p>
+                                        <p class="text-[10px] text-brand-textMuted">Báo môi trường, báo kinh tế & tin tức địa phương</p>
+                                    </div>
+                                    <span class="font-semibold text-white font-mono pt-1">90,000,000</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 py-1.5">
+                                    <div>
+                                        <p class="font-semibold text-white">Thuê KOLs / Influencers lối sống xanh</p>
+                                        <p class="text-[10px] text-brand-textMuted">Đại sứ môi trường tham gia trực tiếp và tạo sức hút truyền thông</p>
+                                    </div>
+                                    <span class="font-semibold text-white font-mono pt-1">80,000,000</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 py-1.5">
+                                    <div>
+                                        <p class="font-semibold text-white">Sản xuất ấn phẩm & Công cụ truyền thông</p>
+                                        <p class="text-[10px] text-brand-textMuted">Thiết kế social banners, standee, hashtag cầm tay, phim ngắn tóm tắt</p>
+                                    </div>
+                                    <span class="font-semibold text-white font-mono pt-1">50,000,000</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 py-1.5">
+                                    <div>
+                                        <p class="font-semibold text-white">Hậu cần, Đồng phục & Vật phẩm dọn rác xanh</p>
+                                        <p class="text-[10px] text-brand-textMuted">Túi đựng rác sinh học, kẹp dọn rác, găng tay bảo hộ, áo thun tái chế</p>
+                                    </div>
+                                    <span class="font-semibold text-white font-mono pt-1">50,000,000</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 py-1.5">
+                                    <div>
+                                        <p class="font-semibold text-white">Quà tặng tương tác & Dự phòng phát sinh</p>
+                                        <p class="text-[10px] text-brand-textMuted">Ống hút tre, bình giữ nhiệt hữu cơ cho VĐV nhặt rác tích cực nhất</p>
+                                    </div>
+                                    <span class="font-semibold text-brand-lime font-mono pt-1">30,000,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border-t border-brand-border/40 pt-4 text-[10px] text-brand-textMuted uppercase flex justify-between">
+                        <span>Phối hợp hành động chặt chẽ cùng địa phương nhằm gia tăng chỉ số ESG</span>
+                        <span>Đã đồng bộ ngân sách chính xác: 300.000.000 VNĐ</span>
+                    </div>
+                </div>
+
+                <!-- Slide 9: Chương trình Tài trợ Đối ngoại -->
+                <div class="slide-view absolute inset-0 hidden flex flex-col justify-between" id="slide9">
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs uppercase tracking-[0.2em] text-brand-lime border-l-2 border-brand-lime pl-3">TÀI TRỢ ĐỐI NGOẠI</span>
+                        <span class="text-xs text-brand-textMuted font-mono">AURORA IP / SL-09</span>
+                    </div>
+                    <div class="my-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-5 space-y-4">
+                            <span class="bg-amber-500/10 text-amber-400 text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wide"><i class="fa-solid fa-rectangle-ad mr-1"></i>Đồng hành cùng đối tác thứ cấp</span>
+                            <h2 class="text-2xl font-extrabold text-white uppercase leading-tight">CHƯƠNG TRÌNH TÀI TRỢ ĐỐI NGOẠI</h2>
+                            <p class="text-xs text-brand-textMuted leading-relaxed">
+                                Tổng ngân sách <span class="text-brand-lime font-bold">844.000.000 VNĐ</span>. Aurora IP trực tiếp tài trợ kinh phí thuê gian hàng, thiết kế triển lãm cho các nhà đầu tư thứ cấp tại các hội chợ thương mại dệt nhuộm lớn trong và ngoài nước.
+                            </p>
+                            <div class="bg-slate-900/60 p-4 border border-brand-border rounded-xl space-y-2">
+                                <span class="text-xs text-brand-lime font-bold block uppercase"><i class="fa-solid fa-star mr-1"></i>Yêu cầu quyền lợi cốt lõi</span>
+                                <ul class="text-[11px] text-brand-textMuted space-y-1.5 list-disc pl-4">
+                                    <li>Đính kèm <strong class="text-white">Logo Aurora IP</strong> nổi bật tại Backdrop/Trán gian hàng (Booth fascia).</li>
+                                    <li>Trưng bày <strong class="text-white">Brochures, Catalogues giới thiệu</strong> và đặt mã QR VR Tour 360° tại quầy tiếp tân chính diện của đối tác.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7 bg-slate-900/60 border border-brand-border rounded-xl p-4 flex flex-col justify-between">
+                            <span class="text-xs text-white font-bold block mb-3 border-b border-brand-border pb-2"><i class="fa-solid fa-coins mr-1 text-brand-lime"></i>Dự toán chi phí chương trình (Tổng: 844.000.000 VNĐ)</span>
+                            <div class="space-y-2.5 text-xs">
+                                <div class="flex justify-between border-b border-brand-border/40 py-1.5">
+                                    <div>
+                                        <p class="font-semibold text-white">Tài trợ Hội chợ trong nước (VTG, SaigonTex,...)</p>
+                                        <p class="text-[10px] text-brand-textMuted">Hỗ trợ ~6-8 đơn vị thứ cấp tham gia (Mức 40M - 50M/đơn vị)</p>
+                                    </div>
+                                    <span class="font-semibold text-white font-mono pt-1">300,000,000</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 py-1.5">
+                                    <div>
+                                        <p class="font-semibold text-white">Tài trợ Hội chợ quốc tế (Thượng Hải, Frankfurt,...)</p>
+                                        <p class="text-[10px] text-brand-textMuted">Hỗ trợ ~3-4 đối tác FDI chiến lược (Mức 100M/đối tác)</p>
+                                    </div>
+                                    <span class="font-semibold text-white font-mono pt-1">400,000,000</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 py-1.5">
+                                    <div>
+                                        <p class="font-semibold text-white">Thiết kế & In ấn bộ Brochure cao cấp đa ngôn ngữ</p>
+                                        <p class="text-[10px] text-brand-textMuted">Ấn phẩm sang trọng giới thiệu quỹ đất, hệ thống xử lý nước thải</p>
+                                    </div>
+                                    <span class="font-semibold text-white font-mono pt-1">100,000,000</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 py-1.5">
+                                    <div>
+                                        <p class="font-semibold text-white">Quản lý chương trình, Giám sát & Dự phòng</p>
+                                        <p class="text-[10px] text-brand-textMuted">Vận hành nghiệm thu, chi phí phát sinh nghiệm thu booth</p>
+                                    </div>
+                                    <span class="font-semibold text-brand-lime font-mono pt-1">44,000,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border-t border-brand-border/40 pt-4 text-[10px] text-brand-textMuted uppercase flex justify-between">
+                        <span>Giải pháp quảng bá thương hiệu cộng sinh, tận dụng phễu khách hàng của đối tác thứ cấp</span>
+                        <span>Ngân sách chuẩn khớp: 844.000.000 VNĐ</span>
+                    </div>
+                </div>
+
+                <!-- Slide 10: Xúc tiến đầu tư trực tiếp -->
+                <div class="slide-view absolute inset-0 hidden flex flex-col justify-between" id="slide10">
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs uppercase tracking-[0.2em] text-brand-lime border-l-2 border-brand-lime pl-3">XÚC TIẾN ĐẦU TƯ TRỰC TIẾP</span>
+                        <span class="text-xs text-brand-textMuted font-mono">AURORA IP / SL-10</span>
+                    </div>
+                    <div class="my-auto grid grid-cols-1 lg:grid-cols-12 gap-5">
+                        <div class="lg:col-span-4 space-y-3">
+                            <span class="bg-emerald-500/10 text-emerald-400 text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wide">Xúc tiến FDI trực tiếp</span>
+                            <h2 class="text-xl font-extrabold text-white uppercase leading-tight">CHƯƠNG TRÌNH ĐỐI NGOẠI & XÚC TIẾN KHÁCH HÀNG</h2>
+                            <p class="text-xs text-brand-textMuted leading-relaxed">
+                                Tổng ngân sách <span class="text-brand-lime font-bold">1.000.000.000 VNĐ</span>. Tập trung tiếp cận, thăm hỏi các khách hàng thứ cấp, đối tác FDI lớn vùng Hoa ngữ và xây dựng quan hệ hữu nghị sâu đậm.
+                            </p>
+                            <div class="bg-slate-900/60 p-3 border border-brand-border rounded-xl text-xs">
+                                <span class="text-brand-textMuted block mb-1">Cơ cấu ngân sách xúc tiến</span>
+                                <div class="flex justify-between text-[11px]"><span>1. Đoàn Trung Quốc:</span><span class="font-semibold text-white">700,000,000đ</span></div>
+                                <div class="flex justify-between text-[11px]"><span>2. VIP Tour Yên Tử:</span><span class="font-semibold text-white">200,000,000đ</span></div>
+                                <div class="flex justify-between text-brand-lime text-[11px]"><span>3. Quỹ dự phòng:</span><span class="font-semibold">100,000,000đ</span></div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Left Card: Trung Quốc -->
+                            <div class="bg-slate-900/60 border border-brand-border rounded-xl p-3 flex flex-col justify-between">
+                                <div>
+                                    <h4 class="font-bold text-xs text-brand-lime border-b border-brand-border/40 pb-1.5 mb-2 uppercase flex justify-between">
+                                        <span>Đoàn Công tác Trung Quốc</span>
+                                        <span class="text-white font-mono">700M VNĐ</span>
+                                    </h4>
+                                    <p class="text-[10px] text-brand-textMuted mb-2">Đã tổ chức từ 10/06 - 15/06/2026. Đoàn công tác HĐQT gồm 7 người, súc tiến tại văn phòng đối tác SanBang.</p>
+                                    <div class="space-y-1.5 text-[11px]">
+                                        <div class="flex justify-between"><span class="text-brand-textMuted">Vé máy bay khứ hồi (Thương gia/Phổ thông):</span><span class="text-white font-mono">180M</span></div>
+                                        <div class="flex justify-between"><span class="text-brand-textMuted">Khách sạn 5 sao quốc tế:</span><span class="text-white font-mono">140M</span></div>
+                                        <div class="flex justify-between"><span class="text-brand-textMuted">Chi phí tiệc ngoại giao FDI cấp cao:</span><span class="text-white font-mono">220M</span></div>
+                                        <div class="flex justify-between"><span class="text-brand-textMuted">Di chuyển, phiên dịch & công tác phí:</span><span class="text-white font-mono">160M</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Right Card: Yên Tử -->
+                            <div class="bg-slate-900/60 border border-brand-border rounded-xl p-3 flex flex-col justify-between">
+                                <div>
+                                    <h4 class="font-bold text-xs text-brand-lime border-b border-brand-border/40 pb-1.5 mb-2 uppercase flex justify-between">
+                                        <span>Tour Legacy Yên Tử (Huajin)</span>
+                                        <span class="text-white font-mono">200M VNĐ</span>
+                                    </h4>
+                                    <p class="text-[10px] text-brand-textMuted mb-2">Được tổ chức trong Tháng 7/2026. Tour du lịch nghỉ dưỡng, chăm sóc sức khỏe cho đối tác Huajin - Việt Bắc.</p>
+                                    <div class="space-y-1.5 text-[11px]">
+                                        <div class="flex justify-between"><span class="text-brand-textMuted">Đưa đón xe siêu sang Maybach (Hà Nội-Yên Tử):</span><span class="text-white font-mono">45M</span></div>
+                                        <div class="flex justify-between"><span class="text-brand-textMuted">Phòng King Suite (3 Ngày 2 Đêm):</span><span class="text-white font-mono">65M</span></div>
+                                        <div class="flex justify-between"><span class="text-brand-textMuted">Liệu trình phục hồi Am Tuệ Tĩnh:</span><span class="text-white font-mono">35M</span></div>
+                                        <div class="flex justify-between"><span class="text-brand-textMuted">Tiệc chay thực dưỡng & Quà sâm Ngọc Linh:</span><span class="text-white font-mono">55M</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border-t border-brand-border/40 pt-4 flex justify-between text-[10px] text-brand-textMuted">
+                        <span>Lưu ý: Hạn mức còn lại 100M là quỹ dự phòng cho hoạt động xúc tiến phát sinh</span>
+                        <span>Đã thực hiện thanh toán xong đoàn Trung Quốc 700 triệu VNĐ</span>
+                    </div>
+                </div>
+
+                <!-- Slide 11: Nền tảng Chăm sóc khách hàng trực tuyến CSO -->
+                <div class="slide-view absolute inset-0 hidden flex flex-col justify-between" id="slide11">
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs uppercase tracking-[0.2em] text-brand-lime border-l-2 border-brand-lime pl-3">NỀN TẢNG SỐ CSO</span>
+                        <span class="text-xs text-brand-textMuted font-mono">AURORA IP / SL-11</span>
+                    </div>
+                    <div class="my-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-5 space-y-4">
+                            <span class="bg-purple-500/10 text-purple-400 text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wide">Customer Service Online (CSO)</span>
+                            <h2 class="text-2xl font-extrabold text-white uppercase leading-tight">NỀN TẢNG CSKH TRỰC TUYẾN</h2>
+                            <p class="text-xs text-brand-textMuted leading-relaxed">
+                                Tổng ngân sách <span class="text-brand-lime font-bold">281.000.000 VNĐ</span>. Hiện đại hóa tương tác, chăm sóc 24/7 cho các nhà đầu tư nước ngoài thông qua WeChat Mini App và Zalo OA.
+                            </p>
+                            <div class="space-y-2 text-xs text-brand-textMuted">
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-check text-brand-lime"></i>
+                                    <span>Tích hợp <strong class="text-white">VR Tour 360°</strong> & bản đồ đất số hóa cho đối tác vùng Hoa ngữ.</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-check text-brand-lime"></i>
+                                    <span>Hệ thống tự động thông báo tiền điện/nước, dịch vụ khắt khe ngành dệt.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7 bg-slate-900/60 border border-brand-border rounded-xl p-4 flex flex-col justify-between">
+                            <span class="text-xs text-white font-bold block mb-3 border-b border-brand-border pb-2"><i class="fa-solid fa-coins mr-1 text-brand-lime"></i>Phân bổ ngân sách dự án CSO</span>
+                            <div class="space-y-4 text-xs">
+                                <div class="flex justify-between border-b border-brand-border/40 pb-2">
+                                    <div>
+                                        <p class="font-semibold text-white">1. Chi phí khởi tạo & tạo mới nền tảng</p>
+                                        <p class="text-[10px] text-brand-textMuted">Xây dựng ứng dụng, thiết lập bản đồ số hóa, VR Tour 360°</p>
+                                    </div>
+                                    <span class="font-semibold text-white font-mono align-middle">140,000,000đ</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 pb-2">
+                                    <div>
+                                        <p class="font-semibold text-white">2. Chi phí thuê Agency vận hành chuyên nghiệp</p>
+                                        <p class="text-[10px] text-brand-textMuted">Bản địa hóa nội dung tiếng Trung cho WeChat, tư vấn & cập nhật nội dung</p>
+                                    </div>
+                                    <span class="font-semibold text-white font-mono align-middle">90,000,000đ</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 pb-2">
+                                    <div>
+                                        <p class="font-semibold text-white">3. Chi phí duy trì hệ thống & lưu trữ Cloud</p>
+                                        <p class="text-[10px] text-brand-textMuted">Bảo trì server, máy chủ lưu trữ dữ liệu WeChat Mini App & Zalo OA</p>
+                                    </div>
+                                    <span class="font-semibold text-brand-lime font-mono align-middle">51,000,000đ</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border-t border-brand-border/40 pt-4 text-[10px] text-brand-textMuted flex justify-between uppercase">
+                        <span>Đã đồng bộ ngân sách chính xác: 281.000.000 VNĐ</span>
+                        <span>Zalo OA hỗ trợ quốc nội | WeChat Mini App phục vụ quốc tế</span>
+                    </div>
+                </div>
+
+                <!-- Slide 12: Hạng mục 2: TĂNG ĐỘNG LỰC -->
+                <div class="slide-view absolute inset-0 hidden flex flex-col justify-between" id="slide12">
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs uppercase tracking-[0.2em] text-brand-lime border-l-2 border-brand-lime pl-3">HẠNG MỤC 2</span>
+                        <span class="text-xs text-brand-textMuted font-mono">AURORA IP / SL-12</span>
+                    </div>
+                    <div class="my-auto space-y-4">
+                        <div>
+                            <span class="text-sky-400 text-xs font-semibold uppercase tracking-wider block mb-1">TRẢI NGHIỆM THỰC ĐỊA</span>
+                            <h2 class="text-2xl font-extrabold text-white uppercase tracking-tight">TĂNG ĐỘNG LỰC (Tối ưu: 1.200.000.000 VNĐ)</h2>
+                            <p class="text-xs text-brand-textMuted">Đầu tư vào trải nghiệm thực tế tại dự án để thúc đẩy trực tiếp quyết định đặt mua đất của các đối tác.</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Left Block: Site Tour standard upgrades -->
+                            <div class="bg-slate-900/60 p-4 border border-brand-border rounded-xl">
+                                <h3 class="color-white font-bold text-xs text-brand-lime border-b border-brand-border/40 pb-2 mb-3 uppercase flex justify-between">
+                                    <span><i class="fa-solid fa-mug-hot mr-1.5"></i>Chuẩn hóa Site Tour</span>
+                                    <span class="text-white font-mono">300M VNĐ</span>
+                                </h3>
+                                <p class="text-[11px] text-brand-textMuted mb-3">Nâng cấp quy trình đón tiếp khách hàng vãng lai hoặc nhà đầu tư vừa và nhỏ:</p>
+                                <div class="space-y-1.5 text-xs">
+                                    <div class="flex justify-between"><span class="text-brand-textMuted">Welcome Drink (Kombucha hữu cơ, Coca, trà chai):</span><span class="text-white font-semibold font-mono">120M</span></div>
+                                    <div class="flex justify-between"><span class="text-brand-textMuted">Snack Box (bánh kẹo cao cấp, hạt dinh dưỡng):</span><span class="text-white font-semibold font-mono">100M</span></div>
+                                    <div class="flex justify-between"><span class="text-brand-textMuted">Sales Kit thiết kế giới thiệu & Túi giấy Kraft:</span><span class="text-white font-semibold font-mono">50M</span></div>
+                                    <div class="flex justify-between"><span class="text-brand-textMuted">Quỹ dự phòng & Nhân sự phục vụ tại thực địa:</span><span class="text-brand-lime font-semibold font-mono">30M</span></div>
+                                </div>
+                            </div>
+                            <!-- Right Block: VIP Tour premiums -->
+                            <div class="bg-slate-900/60 p-4 border border-brand-border rounded-xl">
+                                <h3 class="color-white font-bold text-xs text-brand-lime border-b border-brand-border/40 pb-2 mb-3 uppercase flex justify-between">
+                                    <span><i class="fa-solid fa-crown mr-1.5"></i>Đặc quyền VIP Tour</span>
+                                    <span class="text-white font-mono">900M VNĐ</span>
+                                </h3>
+                                <p class="text-[11px] text-brand-textMuted mb-3">Tiêu chuẩn đón tiếp đặc quyền dành riêng cho các tập đoàn lớn & NĐT FDI:</p>
+                                <div class="space-y-1.5 text-xs">
+                                    <div class="flex justify-between"><span class="text-brand-textMuted">Xe Limousine hạng sang đón tiễn (Hà Nội-Nam Định):</span><span class="text-white font-semibold font-mono">250M</span></div>
+                                    <div class="flex justify-between"><span class="text-brand-textMuted">Welcome drink cao cấp & Hạt sấy khô phục vụ trên xe:</span><span class="text-white font-semibold font-mono">100M</span></div>
+                                    <div class="flex justify-between"><span class="text-brand-textMuted">Bữa tiệc trưa mặn 5 sao phòng VIP nội khu:</span><span class="text-white font-semibold font-mono">280M</span></div>
+                                    <div class="flex justify-between"><span class="text-brand-textMuted">Lưu trú tại phân khu nhà ở chuyên gia biệt lập:</span><span class="text-white font-semibold font-mono">120M</span></div>
+                                    <div class="flex justify-between"><span class="text-brand-textMuted">Hộp quà tặng tiễn khách (Mật ong, sâm tự nhiên):</span><span class="text-brand-lime font-semibold font-mono">150M</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border-t border-brand-border/40 pt-4 flex justify-between text-[10px] text-brand-textMuted">
+                        <span>Lưu ý: Ngân sách đã được giảm từ 2.343.750.000đ xuống còn 1.200.000.000đ</span>
+                        <span>Phần thặng dư đã được điều phối sang hạng mục Kết Nối đối ngoại cao cấp</span>
+                    </div>
+                </div>
+
+                <!-- Slide 13: Hạng mục 3: TĂNG NHẬN DIỆN -->
+                <div class="slide-view absolute inset-0 hidden flex flex-col justify-between" id="slide13">
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs uppercase tracking-[0.2em] text-brand-lime border-l-2 border-brand-lime pl-3">HẠNG MỤC 3</span>
+                        <span class="text-xs text-brand-textMuted font-mono">AURORA IP / SL-13</span>
+                    </div>
+                    <div class="my-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-5 space-y-4">
+                            <span class="bg-purple-500/10 text-purple-400 text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wide">Phủ sóng thương hiệu</span>
+                            <h2 class="text-2xl font-extrabold text-white uppercase leading-tight">TĂNG NHẬN DIỆN THƯƠNG HIỆU</h2>
+                            <p class="text-xs text-brand-textMuted leading-relaxed">
+                                Tổng ngân sách phân bổ <span class="text-brand-lime font-bold">1.875.000.000 VNĐ</span>. Thiết lập một chiến dịch marketing đa kênh toàn diện, liên tục để giữ vững dòng chảy truyền thông thương hiệu Aurora IP tại cả trong và ngoài nước.
+                            </p>
+                            <div class="bg-slate-900/40 p-3 border border-brand-border rounded-xl">
+                                <span class="text-xs text-brand-textMuted block mb-1">Cơ cấu Truyền thông</span>
+                                <div class="space-y-1 text-xs text-white">
+                                    <div class="flex justify-between"><span>Quốc nội (Facebook, LinkedIn):</span><span class="font-bold text-brand-lime">675,000,000đ</span></div>
+                                    <div class="flex justify-between"><span>Quốc tế (Agency - B2B Trung Quốc):</span><span class="font-bold text-brand-lime">1,200,000,000đ</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Card 1: Domestic -->
+                            <div class="bg-slate-900/60 border border-brand-border rounded-xl p-4 flex flex-col justify-between">
+                                <div>
+                                    <div class="w-8 h-8 rounded bg-brand-lime/10 flex items-center justify-center text-brand-lime mb-3">
+                                        <i class="fa-solid fa-flag"></i>
+                                    </div>
+                                    <h4 class="font-bold text-sm text-white mb-2">Truyền Thông Quốc Nội (B2B)</h4>
+                                    <p class="text-xs text-brand-textMuted leading-relaxed">
+                                        Triển khai quảng cáo trên Facebook & LinkedIn nhắm đúng mục tiêu chủ xưởng dệt cần mở rộng, di dời nhà máy tại miền Nam ra miền Bắc. Phù hợp các tạp chí kinh tế chính thống.
+                                    </p>
+                                </div>
+                            </div>
+                            <!-- Card 2: International -->
+                            <div class="bg-slate-900/60 border border-brand-border rounded-xl p-4 flex flex-col justify-between">
+                                <div>
+                                    <div class="w-8 h-8 rounded bg-sky-400/10 flex items-center justify-center text-sky-400 mb-3">
+                                        <i class="fa-solid fa-globe"></i>
+                                    </div>
+                                    <h4 class="font-bold text-sm text-white mb-2">Truyền Thông Quốc Tế (Hoa Ngữ)</h4>
+                                    <p class="text-xs text-brand-textMuted leading-relaxed">
+                                        Khai thác sức mạnh tìm kiếm và thảo luận của thị trường Đại Lục thông qua WeChat, Zhihu, Baidu để hút dòng vốn FDI cấp cao từ các tập đoàn lớn.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border-t border-brand-border/40 pt-4 text-[10px] text-brand-textMuted uppercase flex justify-between">
+                        <span>* Duy trì liên tục vị thế khu công nghiệp dệt nhuộm sinh thái sinh thái hàng đầu miền Bắc.</span>
+                        <span>Xem chi tiết lịch truyền thông và Agency ở trang sau</span>
+                    </div>
+                </div>
+
+                <!-- Slide 14: Lịch Content 7 Tháng (Quốc nội) -->
+                <div class="slide-view absolute inset-0 hidden flex flex-col justify-between" id="slide14">
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs uppercase tracking-[0.2em] text-brand-lime border-l-2 border-brand-lime pl-3">CHIẾN DỊCH QUỐC NỘI</span>
+                        <span class="text-xs text-brand-textMuted font-mono">AURORA IP / SL-14</span>
+                    </div>
+                    <div class="my-auto space-y-4">
+                        <div>
+                            <span class="text-brand-lime text-xs font-semibold uppercase tracking-wider block mb-1">FACEBOOK & LINKEDIN B2B CONTENT CALENDAR</span>
+                            <h2 class="text-xl md:text-2xl font-extrabold text-white uppercase tracking-tight">Kế hoạch nội dung 7 tháng cuối năm 2026 (Ngân sách: 675.000.000 VNĐ)</h2>
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                            <div class="bg-slate-900/60 p-3 border border-brand-border rounded-xl">
+                                <span class="text-[10px] text-brand-lime font-bold block mb-1">THÁNG 6 - 7</span>
+                                <h4 class="text-xs font-bold text-white mb-1">Khơi Thông Tín Hiệu</h4>
+                                <p class="text-[10px] text-brand-textMuted">Tập trung định vị hạ tầng xử lý nước thải khủng 110,000m³/ngày đêm của Aurora IP.</p>
+                            </div>
+                            <div class="bg-slate-900/60 p-3 border border-brand-border rounded-xl">
+                                <span class="text-[10px] text-brand-lime font-bold block mb-1">THÁNG 8</span>
+                                <h4 class="text-xs font-bold text-white mb-1">Đột Phá Trải Nghiệm</h4>
+                                <p class="text-[10px] text-brand-textMuted">Truyền thông thực tế quy trình đón tiếp VIP Tour Yên Tử & Site Tour cao cấp.</p>
+                            </div>
+                            <div class="bg-slate-900/60 p-3 border border-brand-border rounded-xl">
+                                <span class="text-[10px] text-brand-lime font-bold block mb-1">THÁNG 9</span>
+                                <h4 class="text-xs font-bold text-white mb-1">Chiến Dịch Xanh</h4>
+                                <p class="text-[10px] text-brand-textMuted">Đẩy mạnh hình ảnh CSR "Ngày làm sạch biển" với tagline "Chai lọ mà lo chạy".</p>
+                            </div>
+                            <div class="bg-slate-900/60 p-3 border border-brand-border rounded-xl">
+                                <span class="text-[10px] text-brand-lime font-bold block mb-1">THÁNG 10</span>
+                                <h4 class="text-xs font-bold text-white mb-1">Aurora Green Run</h4>
+                                <p class="text-[10px] text-brand-textMuted">Bùng nổ truyền thông, hình ảnh, bài PR về sự kiện giải chạy 1.500 VĐV.</p>
+                            </div>
+                            <div class="bg-slate-900/60 p-3 border border-brand-border rounded-xl">
+                                <span class="text-[10px] text-brand-lime font-bold block mb-1">THÁNG 11</span>
+                                <h4 class="text-xs font-bold text-white mb-1">Gắn Kết Cộng Đồng</h4>
+                                <p class="text-[10px] text-brand-textMuted">Lan tỏa giá trị nhân văn từ Rạp phim ngoài trời lưu động phối hợp địa phương.</p>
+                            </div>
+                            <div class="bg-slate-900/60 p-3 border border-brand-border rounded-xl">
+                                <span class="text-[10px] text-brand-lime font-bold block mb-1">THÁNG 12</span>
+                                <h4 class="text-xs font-bold text-white mb-1">Tri Ân & Cam Kết</h4>
+                                <p class="text-[10px] text-brand-textMuted">Truyền thông đêm tiệc Gala cuối năm, cam kết đồng hành bền vững cùng FDI.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border-t border-brand-border/40 pt-4 flex justify-between text-[10px] text-brand-textMuted">
+                        <span>Mục tiêu: Đạt 1.2 triệu lượt tiếp cận B2B, thu về 150+ lead doanh nghiệp quan tâm</span>
+                        <span>Quỹ bao gồm sản xuất media, thiết kế infographic & video ngắn</span>
+                    </div>
+                </div>
+
+                <!-- Slide 15: Agency Thầu & Chi phí Quốc tế -->
+                <div class="slide-view absolute inset-0 hidden flex flex-col justify-between" id="slide15">
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs uppercase tracking-[0.2em] text-brand-lime border-l-2 border-brand-lime pl-3">MARKETING QUỐC TẾ (TRUNG QUỐC)</span>
+                        <span class="text-xs text-brand-textMuted font-mono">AURORA IP / SL-15</span>
+                    </div>
+                    <div class="my-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-5 space-y-4">
+                            <span class="bg-emerald-500/10 text-emerald-400 text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wide">Đối tác thầu chiến dịch Trung Hoa</span>
+                            <h2 class="text-2xl font-extrabold text-white uppercase leading-tight">GMA (Gentlemen Marketing Agency)</h2>
+                            <p class="text-xs text-brand-textMuted leading-relaxed">
+                                Lựa chọn **GMA** làm Agency tổng thầu mảng PR & Marketing kỹ thuật số tại thị trường Trung Quốc, nhằm tiếp cận trực tiếp giới chủ và các tập đoàn dệt nhuộm đang có xu hướng dịch chuyển chuỗi cung ứng sang Việt Nam.
+                            </p>
+                            <div class="bg-slate-900/40 p-4 border border-brand-border rounded-xl space-y-1 text-xs">
+                                <span class="text-white font-bold block mb-1 uppercase">Định vị thông điệp (Baidu/Zhihu)</span>
+                                <span class="text-brand-lime font-mono block font-bold">"越南最先进的绿色印染生态工业园区"</span>
+                                <p class="text-[10px] text-brand-textMuted italic">(Khu công nghiệp sinh thái dệt nhuộm tiên tiến nhất Việt Nam)</p>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7 bg-slate-900/60 border border-brand-border rounded-xl p-4 flex flex-col justify-between">
+                            <span class="text-xs text-white font-bold block mb-3 border-b border-brand-border pb-2"><i class="fa-solid fa-coins mr-1 text-brand-lime"></i>Phân bổ ngân sách mảng PR Trung Quốc (Tổng: 1.200.000.000 VNĐ)</span>
+                            <div class="space-y-2.5 text-xs">
+                                <div class="flex justify-between border-b border-brand-border/40 py-1.5">
+                                    <div>
+                                        <p class="font-semibold text-white">WeChat Official Account Setup, Verification & Content</p>
+                                        <p class="text-[10px] text-brand-textMuted">Tạo, xác minh doanh nghiệp ngoại & xuất bản 7 bài viết chuyên sâu/tháng</p>
+                                    </div>
+                                    <span class="font-semibold text-white font-mono pt-1">280,000,000</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 py-1.5">
+                                    <div>
+                                        <p class="font-semibold text-white">Zhihu PR, Q&A & Expert Columns</p>
+                                        <p class="text-[10px] text-brand-textMuted">Xây dựng 50+ chủ đề thảo luận B2B, viết bài phân tích chuyên gia</p>
+                                    </div>
+                                    <span class="font-semibold text-white font-mono pt-1">360,000,000</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 py-1.5">
+                                    <div>
+                                        <p class="font-semibold text-white">Baidu Search Ads (SEM) & SEO Optimization</p>
+                                        <p class="text-[10px] text-brand-textMuted">Đấu thầu từ khóa "KCN dệt nhuộm Việt Nam", đẩy thứ hạng từ khóa hữu cơ</p>
+                                    </div>
+                                    <span class="font-semibold text-white font-mono pt-1">350,000,000</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 py-1.5">
+                                    <div>
+                                        <p class="font-semibold text-white">Agency Retainer Fees, Local Translation & Reporting</p>
+                                        <p class="text-[10px] text-brand-textMuted">Phí dịch vụ GMA vận hành, theo dõi chuyển đổi và báo cáo hàng tháng</p>
+                                    </div>
+                                    <span class="font-semibold text-brand-lime font-mono pt-1">210,000,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border-t border-brand-border/40 pt-4 text-[10px] text-brand-textMuted uppercase flex justify-between">
+                        <span>Hợp đồng được cam kết KPI rõ ràng về lưu lượng truy cập và chỉ số đo lường</span>
+                        <span>Đã kiểm toán và đồng bộ ngân sách: 1.200.000.000 VNĐ</span>
+                    </div>
+                </div>
+
+                <!-- Slide 16: Hạng mục 4: HẠNG MỤC KHÁC & DỰ PHÒNG -->
+                <div class="slide-view absolute inset-0 hidden flex flex-col justify-between" id="slide16">
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs uppercase tracking-[0.2em] text-brand-lime border-l-2 border-brand-lime pl-3">HẠNG MỤC 4</span>
+                        <span class="text-xs text-brand-textMuted font-mono">AURORA IP / SL-16</span>
+                    </div>
+                    <div class="my-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-5 space-y-4">
+                            <span class="bg-amber-500/10 text-amber-400 text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wide">Chính sách thúc đẩy bán hàng</span>
+                            <h2 class="text-2xl font-extrabold text-white uppercase leading-tight">CƠ CHẾ HOA HỒNG & CHI PHÍ HOẠT ĐỘNG CHI TIẾT</h2>
+                            <p class="text-xs text-brand-textMuted leading-relaxed">
+                                Tổng ngân sách <span class="text-brand-lime font-bold">1.875.000.000 VNĐ</span>. Xây dựng động lực bán hàng mạnh mẽ cho bộ máy nội bộ và tối ưu chi phí đi lại của bộ phận Sales/Marketing phụ trách phễu khách hàng.
+                            </p>
+                            <div class="bg-slate-900/40 p-3 border border-brand-border rounded-xl text-xs space-y-1.5 text-brand-textMuted">
+                                <span class="text-white font-bold block mb-1">Chi tiết Cơ chế Quỹ hoa hồng (1,5 Tỷ VNĐ)</span>
+                                <div>- Có môi giới: Phí đại lý + trích <strong class="text-white">0.5%</strong> quỹ nội bộ.</div>
+                                <div>- Không môi giới: Trích lập <strong class="text-white">2.0%</strong> thưởng nóng Sales team.</div>
+                                <div>- Chia lập quỹ: <strong class="text-white">80%</strong> Sales, <strong class="text-white">15%</strong> Hỗ trợ, <strong class="text-white">5%</strong> Thưởng nóng.</div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7 bg-slate-900/60 border border-brand-border rounded-xl p-4 flex flex-col justify-between">
+                            <span class="text-xs text-white font-bold block mb-3 border-b border-brand-border pb-2"><i class="fa-solid fa-plane-departure mr-1.5 text-brand-lime"></i>Bóc tách Quỹ chi phí công tác Sales/MKT (Tổng: 375.000.000 VNĐ)</span>
+                            <div class="space-y-3.5 text-xs">
+                                <div class="flex justify-between border-b border-brand-border/40 pb-2">
+                                    <div>
+                                        <p class="font-semibold text-white">Công tác phí thực địa hàng ngày (Per diem)</p>
+                                        <p class="text-[10px] text-brand-textMuted">Định mức <strong class="text-white">200,000đ/ngày/người</strong> (Ăn uống, sinh hoạt thực địa Nam Định)</p>
+                                        <p class="text-[10px] text-brand-textMuted italic">Ước tính ~60 ngày-công/tháng x 7 tháng = 420 ngày-công</p>
+                                    </div>
+                                    <span class="font-semibold text-white font-mono pt-1">84,000,000đ</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 pb-2">
+                                    <div>
+                                        <p class="font-semibold text-white">Vé máy bay khứ hồi (Hà Nội <-> TP. Hồ Chí Minh)</p>
+                                        <p class="text-[10px] text-brand-textMuted">Định mức <strong class="text-white">3,500,000đ/vé khứ hồi</strong> (Gồm hành lý kí gửi)</p>
+                                        <p class="text-[10px] text-brand-textMuted italic">Phục vụ sales tiếp cận các chủ xưởng dệt dời phía Nam. (70 Lượt bay/7 tháng)</p>
+                                    </div>
+                                    <span class="font-semibold text-white font-mono pt-1">245,000,000đ</span>
+                                </div>
+                                <div class="flex justify-between border-b border-brand-border/40 pb-2">
+                                    <div>
+                                        <p class="font-semibold text-white">Chi phí lưu trú & Khách sạn</p>
+                                        <p class="text-[10px] text-brand-textMuted">Phục vụ lưu trú tại Nam Định hoặc TP. Hồ Chí Minh khi công tác dài ngày</p>
+                                        <p class="text-[10px] text-brand-textMuted italic">Trung bình ~6,5 triệu VNĐ/tháng</p>
+                                    </div>
+                                    <span class="font-semibold text-brand-lime font-mono pt-1">46,000,000đ</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border-t border-brand-border/40 pt-4 text-[10px] text-brand-textMuted uppercase flex justify-between">
+                        <span>Định mức công tác phí được kiểm duyệt nghiêm ngặt qua quy trình thanh quyết toán</span>
+                        <span>Duy trì bộ máy vận hành tinh gọn, hiệu quả cao</span>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Interactive Footer (For Presentation View) -->
+            <footer class="no-print border-t border-brand-border/40 pt-4 flex items-center justify-between mt-6">
+                <!-- Navigation Arrows -->
+                <div class="flex items-center space-x-2">
+                    <button onclick="prevSlide()" class="bg-slate-900 hover:bg-slate-800 border border-brand-border p-2 rounded-lg text-gray-300 hover:text-brand-lime transition">
+                        <i class="fa-solid fa-chevron-left text-xs"></i> Trang trước
+                    </button>
+                    <button onclick="nextSlide()" class="bg-slate-900 hover:bg-slate-800 border border-brand-border p-2 rounded-lg text-gray-300 hover:text-brand-lime transition">
+                        Trang sau <i class="fa-solid fa-chevron-right text-xs ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- Slide indicator dots -->
+                <div id="slide-dots-indicator" class="hidden md:flex items-center space-x-1.5">
+                    <!-- Javascript will inject slide bullet dots here -->
+                </div>
+
+                <!-- Slide counter / info -->
+                <div class="text-xs text-brand-textMuted">
+                    Slide <span id="current-slide-num" class="text-white font-bold font-mono">1</span> / <span id="total-slides-num" class="font-mono">16</span>
+                </div>
+            </footer>
+
+            <!-- Bottom visual progress bar -->
+            <div class="absolute bottom-0 left-0 right-0 h-1 bg-slate-900 no-print">
+                <div id="slide-progress-bar" class="h-full bg-brand-lime transition-all duration-300" style="width: 6.25%"></div>
+            </div>
+
+        </div>
+
+        <!-- Continuous Scroll View Mode (Initially Hidden) -->
+        <div id="scroll-viewport" class="hidden w-full max-w-5xl space-y-12">
+            <!-- Scroll Mode Slide Cards will be cloned/rendered here via JS -->
+        </div>
+
+    </main>
+
+    <!-- Slide Card print/scroll view structure layout template -->
+    <div id="scroll-slide-template" class="hidden">
+        <div class="slide-page bg-gradient-to-br from-slate-950 to-brand-dark border border-brand-border rounded-2xl shadow-xl p-8 space-y-6 relative">
+            <!-- Template content will be cloned and processed programmatically -->
+        </div>
+    </div>
+
+    <!-- Core Application Logic Script -->
+    <script>
+        // Slides Configuration
+        const totalSlides = 16;
+        let currentSlide = 1;
+        let isPresentationMode = true;
+        let slideTimer = null;
+        let timerSeconds = 0;
+
+        // Slide Titles for navigation sidebar and search
+        const slideTitles = [
+            "Kế hoạch Marketing & KD 2026",
+            "Cơ cấu Ngân sách Chiến lược",
+            "Bảng Chi phí Chi tiết Mới",
+            "Hạng mục 1: Tăng Kết Nối",
+            "Aurora Club: Giải chạy Green Run",
+            "Aurora Club: Rạp phim lưu động",
+            "Aurora Club: Gala Tri ân cuối năm",
+            "Aurora Club: Ngày làm sạch biển",
+            "Chương trình Tài trợ Đối ngoại",
+            "Xúc tiến FDI & Tour Yên Tử",
+            "CSO: Nền tảng chăm sóc online",
+            "Hạng mục 2: Tăng Động Lực",
+            "Hạng mục 3: Tăng Nhận Diện",
+            "Nhận Diện: Lịch Content 7 Tháng",
+            "Nhận Diện: Agency Quốc Tế & Chi Phí",
+            "Hạng mục 4: Cơ Chi tiết & Công Tác"
+        ];
+
+        // Start presentation application on load
+        window.onload = function() {
+            initPresentation();
+            startTimer();
+            setupSwipeGestures();
+        }
+
+        // Initialize Slideshow setup
+        function initPresentation() {
+            // Render indicator bullets in footer
+            const dotsContainer = document.getElementById('slide-dots-indicator');
+            dotsContainer.innerHTML = '';
+            for(let i = 1; i <= totalSlides; i++) {
+                const dot = document.createElement('button');
+                dot.className = `w-2 h-2 rounded-full transition-all duration-300 ${i === 1 ? 'bg-brand-lime scale-125' : 'bg-gray-600 hover:bg-gray-400'}`;
+                dot.title = slideTitles[i-1];
+                dot.onclick = () => gotoSlide(i);
+                dot.id = `dot-${i}`;
+                dotsContainer.appendChild(dot);
+            }
+
+            // Render navigation sidebar menu
+            const sidebarMenu = document.getElementById('slide-menu-list');
+            sidebarMenu.innerHTML = '';
+            slideTitles.forEach((title, index) => {
+                const menuItem = document.createElement('button');
+                menuItem.className = `w-full text-left px-3 py-2 rounded-lg text-xs font-semibold flex items-center justify-between transition ${index === 0 ? 'bg-brand-lime text-black' : 'text-brand-textMuted hover:bg-slate-900 hover:text-white'}`;
+                menuItem.id = `menu-item-${index + 1}`;
+                menuItem.onclick = () => {
+                    gotoSlide(index + 1);
+                    toggleSidebar(); // Close sidebar on select
+                };
+                
+                menuItem.innerHTML = `
+                    <span class="truncate pr-2"><i class="fa-solid fa-chevron-right text-[9px] mr-1.5 opacity-60"></i>${title}</span>
+                    <span class="text-[10px] font-mono opacity-80">${index + 1}</span>
+                `;
+                sidebarMenu.appendChild(menuItem);
+            });
+
+            // Keep slide total correct
+            document.getElementById('total-slides-num').innerText = totalSlides;
+            
+            // Build Scroll View Mode content dynamically from existing slides
+            buildScrollView();
+        }
+
+        // Display exact slide page
+        function gotoSlide(n) {
+            if (n < 1 || n > totalSlides) return;
+            
+            // Hide previous active slide
+            document.getElementById(`slide${currentSlide}`).classList.add('hidden');
+            
+            // Reset active menu item classes
+            document.getElementById(`menu-item-${currentSlide}`).className = "w-full text-left px-3 py-2 rounded-lg text-xs font-semibold flex items-center justify-between transition text-brand-textMuted hover:bg-slate-900 hover:text-white";
+            // Reset indicator dots
+            document.getElementById(`dot-${currentSlide}`).className = "w-2 h-2 rounded-full transition-all duration-300 bg-gray-600 hover:bg-gray-400";
+
+            currentSlide = n;
+
+            // Show new active slide
+            document.getElementById(`slide${currentSlide}`).classList.remove('hidden');
+            
+            // Highlight current sidebar menu item
+            document.getElementById(`menu-item-${currentSlide}`).className = "w-full text-left px-3 py-2 rounded-lg text-xs font-semibold flex items-center justify-between transition bg-brand-lime text-black";
+            // Highlight current indicator dot
+            document.getElementById(`dot-${currentSlide}`).className = "w-2 h-2 rounded-full transition-all duration-300 bg-brand-lime scale-125";
+
+            // Update footer display stats
+            document.getElementById('current-slide-num').innerText = currentSlide;
+            
+            // Calculate progress bar
+            const percent = (currentSlide / totalSlides) * 100;
+            document.getElementById('slide-progress-bar').style.width = `${percent}%`;
+        }
+
+        // Navigate slides next / previous
+        function nextSlide() {
+            if(currentSlide < totalSlides) {
+                gotoSlide(currentSlide + 1);
+            } else {
+                // Wrap around to start
+                gotoSlide(1);
+            }
+        }
+
+        function prevSlide() {
+            if(currentSlide > 1) {
+                gotoSlide(currentSlide - 1);
+            } else {
+                // Wrap around to end
+                gotoSlide(totalSlides);
+            }
+        }
+
+        // Keyboard slide navigation listeners
+        document.addEventListener('keydown', function(e) {
+            if (!isPresentationMode) return; // Only trigger in presentation mode
+            
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft' || e.key === 'Backspace' || e.key === 'PageUp') {
+                e.preventDefault();
+                prevSlide();
+            }
+        });
+
+        // Switch presentation viewport views (Trình chiếu vs Cuộn dọc)
+        function switchMode(mode) {
+            const btnPres = document.getElementById('btn-presentation-mode');
+            const btnScroll = document.getElementById('btn-scroll-mode');
+            const viewPres = document.getElementById('presentation-viewport');
+            const viewScroll = document.getElementById('scroll-viewport');
+
+            if (mode === 'presentation') {
+                isPresentationMode = true;
+                // Buttons classes
+                btnPres.className = "px-3 py-1.5 rounded-md font-semibold text-black bg-brand-lime transition-all duration-200";
+                btnScroll.className = "px-3 py-1.5 rounded-md font-semibold text-brand-textMuted hover:text-white transition-all duration-200";
+                // Show/hide viewports
+                viewPres.classList.remove('hidden');
+                viewScroll.classList.add('hidden');
+            } else {
+                isPresentationMode = false;
+                // Buttons classes
+                btnPres.className = "px-3 py-1.5 rounded-md font-semibold text-brand-textMuted hover:text-white transition-all duration-200";
+                btnScroll.className = "px-3 py-1.5 rounded-md font-semibold text-black bg-brand-lime transition-all duration-200";
+                // Show/hide viewports
+                viewPres.classList.add('hidden');
+                viewScroll.classList.remove('hidden');
+                
+                // Scroll page back to top when switching
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Build continuous scroll list layout dynamically
+        function buildScrollView() {
+            const scrollViewport = document.getElementById('scroll-viewport');
+            scrollViewport.innerHTML = ''; // Reset container
+
+            // Select all slide contents inside presentation viewport, clone them and render beautiful scrolling cards
+            for(let i = 1; i <= totalSlides; i++) {
+                const originalSlide = document.getElementById(`slide${i}`);
+                if (!originalSlide) continue;
+
+                // Create outer wrapper
+                const card = document.createElement('div');
+                card.className = "bg-gradient-to-br from-slate-950 to-brand-dark border border-brand-border rounded-2xl shadow-xl p-8 space-y-6 relative slide-page";
+                card.id = `scroll-slide-card-${i}`;
+
+                // Deep clone original slide inside presentation container
+                const clone = originalSlide.cloneNode(true);
+                clone.classList.remove('absolute', 'inset-0', 'hidden', 'slide-view');
+                clone.classList.add('w-full', 'h-auto', 'flex', 'flex-col', 'justify-between', 'gap-6');
+                
+                // Add separator for visually pleasing pages
+                card.appendChild(clone);
+                scrollViewport.appendChild(card);
+            }
+        }
+
+        // Toggle navigator sidebar open/close
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar-navigator');
+            sidebar.classList.toggle('-translate-x-full');
+        }
+
+        // Handle native fullscreen API
+        function toggleFullscreen() {
+            const element = document.getElementById('presentation-viewport');
+            
+            if (!document.fullscreenElement) {
+                if (element.requestFullscreen) {
+                    element.requestFullscreen();
+                } else if (element.mozRequestFullScreen) { // Firefox
+                    element.mozRequestFullScreen();
+                } else if (element.webkitRequestFullscreen) { // Chrome, Safari and Opera
+                    element.webkitRequestFullscreen();
+                } else if (element.msRequestFullscreen) { // IE/Edge
+                    element.msRequestFullscreen();
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        // Presenter timer mechanisms
+        function startTimer() {
+            slideTimer = setInterval(() => {
+                timerSeconds++;
+                const mins = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+                const secs = (timerSeconds % 60).toString().padStart(2, '0');
+                document.getElementById('timer-display').innerText = `${mins}:${secs}`;
+            }, 1000);
+        }
+
+        function resetTimer() {
+            timerSeconds = 0;
+            document.getElementById('timer-display').innerText = '00:00';
+        }
+
+        // Touch & Swipe Event Helpers (For tablet/mobile slideshow friendliness)
+        function setupSwipeGestures() {
+            const viewport = document.getElementById('presentation-viewport');
+            let touchstartX = 0;
+            let touchendX = 0;
+            
+            viewport.addEventListener('touchstart', e => {
+                touchstartX = e.changedTouches[0].screenX;
+            }, false);
+            
+            viewport.addEventListener('touchend', e => {
+                touchendX = e.changedTouches[0].screenX;
+                handleSwipe();
+            }, false);
+            
+            function handleSwipe() {
+                // Left swipe -> Next
+                if (touchendX < touchstartX - 50) {
+                    nextSlide();
+                }
+                // Right swipe -> Prev
+                if (touchendX > touchstartX + 50) {
+                    prevSlide();
+                }
+            }
+        }
+    </script>
+</body>
+</html>
